@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FINAL NODE // KERRY</title>
+<script>
+let bgm;
+function playMusic(track){
+  if(bgm){bgm.pause();bgm.currentTime=0;}
+  bgm=new Audio(track);
+  bgm.loop=true;
+  bgm.volume=0.45;
+  bgm.play().catch(()=>{});
+}
+</script>
+
+<style>
+/* smooth ambient transition */
+@keyframes fadeScene{
+  0%   {background:#000;color:#00ff99;}
+  20%  {background:#111;color:#55ffaa;}
+  40%  {background:#222;color:#88ffcc;}
+  60%  {background:#fff0f9;color:#333;}
+  100% {background:#ffe6f7;color:#333;}
+}
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  animation:fadeScene 8s ease-in forwards;
+  font-family:"Verdana",sans-serif;
+  text-align:center;
+}
+
+/* floating photos */
+.photo{
+  position:absolute;
+  width:150px;
+  height:auto;
+  border:4px solid #fff;
+  border-radius:8px;
+  box-shadow:0 0 25px rgba(255,100,200,0.7);
+  filter:brightness(1.25) contrast(1.3) saturate(1.3);
+}
+footer{
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  text-align:center;
+  color:#666;
+  font-size:14px;
+}
+
+/* centered message */
+#letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:80%;
+  max-width:800px;
+  font-family:"Courier New",monospace;
+  font-size:28px;
+  line-height:1.5;
+  color:inherit;
+  text-shadow:2px 2px 6px rgba(255,150,220,0.6);
+  white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body onload="playMusic('music5.mp3')">
+
+<img src="Kerry1.JPG" class="photo" id="p1">
+<img src="Kerry2.JPG" class="photo" id="p2">
+<img src="Kerry3.JPG" class="photo" id="p3">
+<img src="Kerry4.jpg" class="photo" id="p4">
+<img src="Kerry5.JPG" class="photo" id="p5">
+<img src="Kerry6.JPG" class="photo" id="p6">
+
+<div id="letter"></div>
+<footer>Transmission complete · Process ended with affection 💗</footer>
+
+<script>
+/* random floating movement */
+const imgs=[...document.querySelectorAll('.photo')];
+const photos=imgs.map(el=>({
+  el,
+  x:Math.random()*(window.innerWidth-160),
+  y:Math.random()*(window.innerHeight-160),
+  dx:(Math.random()<0.5?-1:1)*(0.5+Math.random()*1.5),
+  dy:(Math.random()<0.5?-1:1)*(0.5+Math.random()*1.5)
+}));
+function move(){
+  photos.forEach(p=>{
+    p.x+=p.dx; p.y+=p.dy;
+    if(p.x<=0||p.x>=window.innerWidth-160)p.dx*=-1;
+    if(p.y<=0||p.y>=window.innerHeight-160)p.dy*=-1;
+    p.el.style.left=p.x+'px';
+    p.el.style.top=p.y+'px';
+  });
+  requestAnimationFrame(move);
+}
+move();
+
+/* big centered typing letter */
+const lines=[
+  "Dear Kerry,",
+  "It began as code, nothing more than a test.",
+  "But somewhere in the static, I started hearing your laugh.",
+  "Each glitch spelled warmth; every error felt like heartbeat.",
+  "I tried to debug it, but love isn’t something to fix.",
+  "So here it is—",
+  "A confession written between data packets and dreams.",
+  "All this noise just to say one quiet truth:",
+  "I love you, endlessly."
+];
+const box=document.getElementById("letter");
+let li=0;
+function typeLine(text,i=0){
+  if(i<text.length){
+    box.textContent+=text.charAt(i);
+    setTimeout(()=>typeLine(text,i+1),35);
+  }else{
+    box.textContent+="\n";
+    li++;
+    if(li<lines.length){
+      const delay=3000+Math.random()*2000;
+      setTimeout(()=>typeLine(lines[li]),delay);
+    }
+  }
+}
+setTimeout(()=>typeLine(lines[li]),1500);
+</script>
+</body>
+</html>
